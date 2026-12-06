@@ -1,0 +1,851 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authorized internal One Bridge Solution team member with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth User ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of team member."
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 160,
+          "description": "Verified corporate email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Admin", "Content Manager", "Sales Manager"],
+          "description": "RBAC role controlling dashboard access."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "Granular permission keys (max 16 items)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Suspended"],
+          "description": "Account access status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of user creation."
+        },
+        "lastLogin": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last sign-in."
+        }
+      },
+      "required": ["uid", "name", "email", "role", "permissions", "status", "createdAt", "lastLogin"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Customer enquiry, consultation booking, or service discovery lead.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "division": {
+          "type": "string",
+          "enum": [
+            "Business Growth & Brand Solutions",
+            "Corporate Events",
+            "Wedding & Social Events",
+            "Business Operations & Supply Chain Solutions",
+            "Human Capital & Workforce Solutions",
+            "Integrated Multi-Division"
+          ]
+        },
+        "serviceInterest": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "leadSource": {
+          "type": "string",
+          "enum": [
+            "Contact Form",
+            "Consultation Booking",
+            "Service Discovery",
+            "AI Assistant",
+            "Request Proposal",
+            "WhatsApp Referral"
+          ]
+        },
+        "requirements": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Qualified", "Proposal Sent", "Negotiation", "Won", "Lost"]
+        },
+        "assignedTo": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "assignedUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "followUpDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "companyName",
+        "email",
+        "phone",
+        "city",
+        "division",
+        "serviceInterest",
+        "leadSource",
+        "requirements",
+        "status",
+        "assignedTo",
+        "assignedUid",
+        "followUpDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Enterprise client record managed by the One Bridge Solution team.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "primaryContact": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "activeDivisions": {
+          "type": "array",
+          "description": "Subscribed business services (max 5)."
+        },
+        "projectSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Completed", "On Hold"]
+        },
+        "assignedUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "companyName",
+        "industry",
+        "primaryContact",
+        "email",
+        "phone",
+        "city",
+        "activeDivisions",
+        "projectSummary",
+        "notes",
+        "status",
+        "assignedUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Proposal": {
+      "title": "Proposal",
+      "description": "Structured corporate proposal request submitted by prospective clients.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "division": {
+          "type": "string",
+          "enum": [
+            "Business Growth & Brand Solutions",
+            "Corporate Events",
+            "Wedding & Social Events",
+            "Business Operations & Supply Chain Solutions",
+            "Human Capital & Workforce Solutions",
+            "Integrated Multi-Division"
+          ]
+        },
+        "servicesSelected": {
+          "type": "array",
+          "description": "List of requested services (max 12)."
+        },
+        "timeline": {
+          "type": "string",
+          "enum": [
+            "Immediate (Within 2 Weeks)",
+            "1 - 3 Months",
+            "3 - 6 Months",
+            "Annual Retainer"
+          ]
+        },
+        "budgetRange": {
+          "type": "string",
+          "enum": [
+            "PKR 250K - 750K",
+            "PKR 750K - 2M",
+            "PKR 2M - 5M",
+            "PKR 5M+ / Enterprise",
+            "To Be Discussed"
+          ]
+        },
+        "requirements": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "referenceDocUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Drafting", "Sent", "Approved", "Declined"]
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "assignedTo": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "assignedUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "companyName",
+        "email",
+        "phone",
+        "division",
+        "servicesSelected",
+        "timeline",
+        "budgetRange",
+        "requirements",
+        "referenceDocUrl",
+        "status",
+        "internalNotes",
+        "assignedTo",
+        "assignedUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Managed service offering across the five One Bridge Solution service categories.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "division": {
+          "type": "string",
+          "enum": [
+            "Business Growth & Brand Solutions",
+            "Corporate Events",
+            "Wedding & Social Events",
+            "Business Operations & Supply Chain Solutions",
+            "Human Capital & Workforce Solutions"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9\\-]+$",
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "deliverables": {
+          "type": "array",
+          "description": "Key deliverables (max 10)."
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "division",
+        "title",
+        "slug",
+        "summary",
+        "deliverables",
+        "seoTitle",
+        "seoDescription",
+        "published",
+        "order",
+        "updatedAt"
+      ]
+    },
+    "Blog": {
+      "title": "Blog",
+      "description": "Editorial insight article for corporate strategy, branding, events, supply chain, and HR.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9\\-]+$",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Brand & Digital", "Corporate Events", "Supply Chain", "Workforce & HR", "Corporate Strategy"]
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 12000
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Published", "Draft"]
+        },
+        "publishedDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "category",
+        "excerpt",
+        "content",
+        "author",
+        "readTime",
+        "seoTitle",
+        "seoDescription",
+        "status",
+        "publishedDate",
+        "updatedAt"
+      ]
+    },
+    "FAQ": {
+      "title": "FAQ",
+      "description": "Frequently asked question published on the website.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "question": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "order": {
+          "type": "number"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "category", "question", "answer", "order", "published", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified corporate client testimonial.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "division": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "outcomeMetric": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "clientName", "role", "organization", "division", "quote", "outcomeMetric", "published", "updatedAt"]
+    },
+    "AIConversation": {
+      "title": "AIConversation",
+      "description": "AI website assistant session record and lead qualification summary.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "visitorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "visitorEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "visitorPhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "recommendedDivision": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "leadStatus": {
+          "type": "string",
+          "enum": ["Browsing", "Qualified", "Escalated to Team", "Booked Consultation"]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "messageCount": {
+          "type": "number"
+        },
+        "assignedUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sessionId",
+        "visitorName",
+        "visitorEmail",
+        "visitorPhone",
+        "recommendedDivision",
+        "leadStatus",
+        "summary",
+        "messageCount",
+        "assignedUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AIMessage": {
+      "title": "AIMessage",
+      "description": "Individual message inside an AI assistant conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["visitor", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "assignedUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "sender", "text", "assignedUid", "createdAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Pre-authorized internal team invitation keyed by sanitized email.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Admin", "Content Manager", "Sales Manager"]
+        },
+        "permissions": {
+          "type": "array",
+          "description": "Assigned role permissions (max 16)."
+        },
+        "invitedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "email", "name", "role", "permissions", "invitedBy", "updatedAt"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Global corporate configuration managed by Content Managers and Admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "heroHeadline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroSubheadline": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "missionStatement": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "karachiAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "publicVisible": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "heroHeadline",
+        "heroSubheadline",
+        "missionStatement",
+        "karachiAddress",
+        "contactEmail",
+        "whatsappNumber",
+        "publicVisible",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Internal team profiles and RBAC roles."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Customer enquiries, consultations, and CRM lead pipeline."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Active and historical corporate client accounts."
+    },
+    "/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/Proposal" },
+      "description": "Submitted proposal requests and status tracking."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Division service catalog and SEO descriptions."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "#/entities/Blog" },
+      "description": "Editorial articles and categories."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FAQ" },
+      "description": "Website FAQs managed via CMS."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Verified client testimonials."
+    },
+    "/ai_conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AIConversation" },
+      "description": "AI website assistant session logs."
+    },
+    "/ai_conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AIMessage" },
+      "description": "Messages belonging to an AI assistant conversation."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Corporate metadata and contact settings."
+    },
+    "/staff_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Pre-authorized internal team invitations."
+    }
+  }
+}
