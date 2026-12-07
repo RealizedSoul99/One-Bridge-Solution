@@ -1,12 +1,12 @@
 {
-  "projectId": "juicy-palisade-2g33w",
-  "appId": "1:398649009994:web:869c2d183586b437d7c3b3",
-  "apiKey": "AIzaSyDmkwvMX3WJRAj99BJUcCg1CQ-LEY9U8yY",
-  "authDomain": "juicy-palisade-2g33w.firebaseapp.com",
+  "projectId": "one-bridge-solution",
+  "appId": "1:33001290686:web:7f3fed17d92f60203517ef",
+  "apiKey": "AIzaSyBzxUTbNrJDEsNUROlgGoJ8RnoY0CmK97Q",
+  "authDomain": "one-bridge-solution.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-c89a2a91-f9ff-4fe1-bf07-e816b52d597e",
-  "storageBucket": "juicy-palisade-2g33w.firebasestorage.app",
-  "messagingSenderId": "398649009994",
-  "measurementId": "",
+  "storageBucket": "one-bridge-solution.firebasestorage.app",
+  "messagingSenderId": "33001290686"
+  "measurementId": "G-JMDQZFEPQ0"
   "oAuthClientId": "398649009994-v9r1c916venhfgdt5p21ags4rvdur7qq.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
