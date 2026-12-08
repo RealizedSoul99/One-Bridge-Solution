@@ -5,8 +5,8 @@
   "authDomain": "one-bridge-solution.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-c89a2a91-f9ff-4fe1-bf07-e816b52d597e",
   "storageBucket": "one-bridge-solution.firebasestorage.app",
-  "messagingSenderId": "33001290686"
-  "measurementId": "G-JMDQZFEPQ0"
+  "messagingSenderId": "33001290686",
+  "measurementId": "G-JMDQZFEPQ0",
   "oAuthClientId": "398649009994-v9r1c916venhfgdt5p21ags4rvdur7qq.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
