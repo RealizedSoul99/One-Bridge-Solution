@@ -255,8 +255,7 @@ async function createServer() {
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, 'dist');
+  } else {const distDir = __dirname;
     app.use(express.static(distDir, { maxAge: '1d' }));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
